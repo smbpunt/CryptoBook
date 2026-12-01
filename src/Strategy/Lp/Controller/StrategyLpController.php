@@ -19,7 +19,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 #[Route('/strategy/lp')]
 class StrategyLpController extends AbstractController
 {
-    #[Route('/{id}/infos', name: 'app_strategy_lp_ajax_infos', methods: ['POST'])]
+    #[Route('/{id}/infos', name: 'app_strategy_lp_ajax_infos', methods: ['GET'])]
     #[IsGranted(OwnerVoter::OWNER, 'strategyLp')]
     public function ajax(StrategyLp $strategyLp): Response
     {

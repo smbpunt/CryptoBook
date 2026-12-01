@@ -53,7 +53,7 @@ final class NftControllerTest extends WebTestCase
         yield 'zero supply' => [['nft[supply]' => '0'], 'strictement positive'];
         yield 'negative price' => [['nft[priceUsd]' => '-1'], 'supérieure ou égale à zéro'];
         yield 'fees over 100 %' => [['nft[percentSaleFees]' => '101'], 'comprise entre 0 et 100'];
-        yield 'bought in the future' => [['nft[purchasedOn]' => '2026-03-12'], 'La date ne peut pas être dans le futur.'];
+        yield 'bought in the future' => [['nft[purchasedOn]' => '2026-03-11'], 'La date ne peut pas être dans le futur.'];
         yield 'sold before the purchase' => [['nft[purchasedOn]' => '2024-02-01', 'nft[soldOn]' => '2024-01-01', 'nft[priceSoldUsd]' => '4000'], 'La vente ne peut pas précéder l\'achat.'];
         yield 'sold without price' => [['nft[soldOn]' => '2024-06-01'], 'Le prix de vente en dollars est obligatoire pour un NFT vendu.'];
         yield 'sale price without date' => [['nft[priceSoldUsd]' => '4000'], 'La date de vente est obligatoire quand un prix de vente est saisi.'];

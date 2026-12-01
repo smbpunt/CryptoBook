@@ -83,9 +83,12 @@ import\:dump-db: ## Import a pg_dump (tar) into the dev database, f="path/to/dum
 
 ## ---- Icons ----
 
-icons: ## Regenerate the PNG icons from assets/images/favicon.svg
-	@docker run --rm -v "$(CURDIR)/assets/images":/w -w /w alpine:3.22 sh -c '\
-		apk add --no-cache rsvg-convert >/dev/null && \
+icons: ## Regenerate the PNG and ICO icons from assets/images/favicon.svg
+	@docker run --rm -v "$(CURDIR)/assets/images":/w -v "$(CURDIR)/public":/public -w /w alpine:3.22 sh -c '\
+		apk add --no-cache rsvg-convert imagemagick >/dev/null && \
 		rsvg-convert -w 32 -h 32 favicon.svg -o favicon-32.png && \
 		rsvg-convert -w 180 -h 180 -b "#17171C" favicon.svg -o apple-touch-icon.png && \
-		rsvg-convert -w 512 -h 512 -b "#17171C" favicon.svg -o icon-512.png'
+		rsvg-convert -w 512 -h 512 -b "#17171C" favicon.svg -o icon-512.png && \
+		rsvg-convert -w 48 -h 48 favicon.svg -o /tmp/favicon-48.png && \
+		magick /tmp/favicon-48.png -define icon:auto-resize=48,32,16 /public/favicon.ico && \
+		rm /tmp/favicon-48.png'

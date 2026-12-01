@@ -9,14 +9,19 @@
 - **Page d'accueil** : page publique sur `/`, dashboard sur `/dashboard`, nouveau logo et favicon, référencement minimal.
 - **Déploiement** : dépôt sur GitLab (GitHub en miroir), Deployer + GitLab CI, staging `dev.cryptobook.fr` sur VPS1, prod `cryptobook.fr` sur VPS2 (`v0.2.0`), données de l'ancienne prod migrées, worker du Scheduler en systemd, pas de pipeline pour un changement de doc seule, jobs de vérification en parallèle.
 - **Validation** : règles sur les entités (montants, quantités, pourcentages, textes, dates, unicité des données de référence), date du jour préremplie à la création.
+- **Correctifs** : dialogues « info » en GET, email insensible à la casse, admin (création d'utilisateur désactivée, types de dépôt au menu), `/favicon.ico`, « aujourd'hui » en heure de Paris, Docker local en Postgres 18.
 
 ## À faire
 
 Un point = une PR vers `dev`.
 
-### 1. Bugs de `doc/bug.md`
+### 1. Bugs : CoinGecko
 
-À détailler avant de commencer : choisir les bugs à corriger et les découper en points.
+Symbole de plus de 8 caractères, `crypto:updateDatas` en appels groupés, images par `crypto:updateImages` (mensuel), panne CoinGecko à la création d'un coin dans l'admin.
+
+Spec : doc/specs/bugs-coingecko.md
+
+Les autres bugs de `doc/bug.md` (taux à la date du dépôt, `lpDeposit`, DCA Auto, course du cache) ne sont pas planifiés.
 
 Ensuite : point avec les utilisateurs sur les fonctionnalités à retirer ou à ajouter.
 

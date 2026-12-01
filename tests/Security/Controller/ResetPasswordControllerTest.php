@@ -27,6 +27,19 @@ final class ResetPasswordControllerTest extends WebTestCase
         );
     }
 
+    public function testResetRequestIgnoresTheEmailCase(): void
+    {
+        $client = self::createClient();
+        Dataset::load($this->em());
+
+        $client->request('GET', '/reset-password');
+        $client->submitForm('Recevoir le lien', ['reset_password_request_form[email]' => 'USER@example.com']);
+
+        self::assertResponseRedirects('/reset-password/check-email');
+        self::assertQueuedEmailCount(1);
+        self::assertEmailAddressContains(self::getMailerMessage(), 'To', 'user@example.com');
+    }
+
     public function testWeakNewPasswordIsRejected(): void
     {
         $client = $this->openResetForm();

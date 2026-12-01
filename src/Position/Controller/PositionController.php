@@ -33,7 +33,7 @@ class PositionController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}/infos', name: 'app_position_ajax_infos', methods: ['POST'])]
+    #[Route('/{id}/infos', name: 'app_position_ajax_infos', methods: ['GET'])]
     #[IsGranted(OwnerVoter::OWNER, 'position')]
     public function ajax(Position $position, ExitPlanCalculator $exitPlanCalculator): Response
     {

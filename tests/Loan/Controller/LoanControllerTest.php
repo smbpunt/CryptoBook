@@ -88,7 +88,7 @@ final class LoanControllerTest extends WebTestCase
     public static function invalidLoans(): iterable
     {
         yield 'no coins' => [['nbCoins' => '0'], 'strictement positive'];
-        yield 'in the future' => [['loanedAt' => '2026-03-12'], 'La date ne peut pas être dans le futur.'];
+        yield 'in the future' => [['loanedAt' => '2026-03-11'], 'La date ne peut pas être dans le futur.'];
     }
 
     /**

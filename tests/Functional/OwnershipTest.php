@@ -36,7 +36,7 @@ final class OwnershipTest extends WebTestCase
         }
 
         foreach (['loan' => '/loan', 'nft' => '/nft', 'position' => '/position', 'farming' => '/strategy/farming', 'lp' => '/strategy/lp'] as $property => $prefix) {
-            yield "$property infos" => ['POST', "$prefix/{id}/infos", $property];
+            yield "$property infos" => ['GET', "$prefix/{id}/infos", $property];
         }
     }
 

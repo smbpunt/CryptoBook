@@ -49,6 +49,16 @@ final class DefaultDateTest extends WebTestCase
         self::assertInputValueSame($field, '2026-03-10');
     }
 
+    public function testCreationFormProposesTheParisDate(): void
+    {
+        // 23:30 UTC on March 10 is 00:30 on March 11 in Paris.
+        self::mockTime('2026-03-10 23:30 UTC');
+
+        $this->client->request('GET', '/deposit/new');
+
+        self::assertInputValueSame('deposit[depositedAt]', '2026-03-11');
+    }
+
     public function testAddedSaleProposesToday(): void
     {
         $crawler = $this->client->request('GET', '/position/new');

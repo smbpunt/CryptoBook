@@ -34,7 +34,7 @@ class LoanController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}/infos', name: 'app_loan_ajax_infos', methods: ['POST'])]
+    #[Route('/{id}/infos', name: 'app_loan_ajax_infos', methods: ['GET'])]
     #[IsGranted(OwnerVoter::OWNER, 'loan')]
     public function ajax(Loan $loan): Response
     {

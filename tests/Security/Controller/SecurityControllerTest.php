@@ -31,6 +31,14 @@ final class SecurityControllerTest extends WebTestCase
         self::assertNotNull($this->em()->getRepository(User::class)->find($this->data->user->getId())->getLastConnectedAt());
     }
 
+    public function testLoginIgnoresTheEmailCase(): void
+    {
+        $this->client->request('GET', '/login');
+        $this->client->submitForm('Se connecter', ['email' => 'USER@Example.com', 'password' => Dataset::PASSWORD]);
+
+        self::assertResponseRedirects('/dashboard');
+    }
+
     public function testLoginWithWrongPassword(): void
     {
         $this->client->request('GET', '/login');
