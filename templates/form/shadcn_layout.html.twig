@@ -51,7 +51,7 @@
                 </twig:Button>
             </twig:DatePicker:Trigger>
             <twig:DatePicker:Content>
-                <twig:Calendar mode="single" name="{{ full_name }}" :selected="_selected" locale="fr" :weekStartsOn="1" captionLayout="dropdown" startMonth="2009-01-01" :endMonth="'+1 year'|date('Y-12-01')" label="{{ label|default(name|humanize) }}"/>
+                <twig:Calendar mode="single" name="{{ full_name }}" today="{{ 'now'|date('Y-m-d', 'Europe/Paris') }}" :selected="_selected" locale="fr" :weekStartsOn="1" captionLayout="dropdown" startMonth="2009-01-01" :endMonth="'+1 year'|date('Y-12-01')" label="{{ label|default(name|humanize) }}"/>
             </twig:DatePicker:Content>
         </twig:DatePicker>
     {%- endif -%}

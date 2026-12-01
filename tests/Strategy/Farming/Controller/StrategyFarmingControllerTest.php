@@ -63,7 +63,7 @@ final class StrategyFarmingControllerTest extends WebTestCase
         $this->em()->persist($farming);
         $this->em()->flush();
 
-        $this->client->request('POST', "/strategy/farming/{$farming->getId()}/infos");
+        $this->client->request('GET', "/strategy/farming/{$farming->getId()}/infos");
 
         self::assertResponseIsSuccessful();
     }
@@ -105,7 +105,7 @@ final class StrategyFarmingControllerTest extends WebTestCase
     {
         yield 'no coins' => [['nbCoins' => '0'], 'strictement positive'];
         yield 'negative APR' => [['apr' => '-1'], 'supérieure ou égale à zéro'];
-        yield 'in the future' => [['enteredAt' => '2026-03-12'], 'La date ne peut pas être dans le futur.'];
+        yield 'in the future' => [['enteredAt' => '2026-03-11'], 'La date ne peut pas être dans le futur.'];
         yield 'no dapp' => [['dapp' => ''], 'Ce champ est obligatoire.'];
     }
 
@@ -132,7 +132,7 @@ final class StrategyFarmingControllerTest extends WebTestCase
         yield 'no quantity' => [['nbCoin1' => '0', 'nbCoin2' => '0'], 'Au moins une des deux quantités doit être supérieure à zéro.'];
         yield 'zero deposit' => [['lpDeposit' => '0'], 'strictement positive'];
         yield 'negative APR' => [['apr' => '-1'], 'supérieure ou égale à zéro'];
-        yield 'in the future' => [['startAt' => '2026-03-12'], 'La date ne peut pas être dans le futur.'];
+        yield 'in the future' => [['startAt' => '2026-03-11'], 'La date ne peut pas être dans le futur.'];
     }
 
     /**

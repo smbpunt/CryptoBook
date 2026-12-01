@@ -32,6 +32,7 @@ class DashboardController extends AbstractDashboardController
         yield MenuItem::linkTo(CryptocurrencyCrudController::class, 'Cryptocurrencies', 'fab fa-bitcoin');
         yield MenuItem::linkTo(UserCrudController::class, 'Utilisateurs', 'fas fa-user');
         yield MenuItem::linkTo(ExchangeCrudController::class, 'Exchange', 'fa fa-university');
+        yield MenuItem::linkTo(DepositTypeCrudController::class, 'Types de dépôt', 'fa fa-piggy-bank');
         yield MenuItem::linkTo(BlockchainCrudController::class, 'Blockchain', 'fa fa-link');
         yield MenuItem::linkTo(DappCrudController::class, 'Dapps', 'fa fa-cloud');
         yield MenuItem::linkTo(TypeProjectCrudController::class, 'Type de projet', 'fa fa-file-text');

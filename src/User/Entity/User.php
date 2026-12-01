@@ -59,9 +59,17 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, \String
 
     public function setEmail(string $email): self
     {
-        $this->email = $email;
+        $this->email = self::normalizeEmail($email);
 
         return $this;
+    }
+
+    /**
+     * Emails are stored lowercase: an address typed with capitals finds the same account.
+     */
+    public static function normalizeEmail(string $email): string
+    {
+        return mb_strtolower($email);
     }
 
     /**

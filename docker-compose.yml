@@ -17,7 +17,7 @@ services:
       args:
         PHP_VERSION: ${PHP_VERSION:-8.5}
     environment:
-      DATABASE_URL: postgresql://app:app@database:5432/app?serverVersion=16&charset=utf8
+      DATABASE_URL: postgresql://app:app@database:5432/app?serverVersion=18&charset=utf8
     volumes:
       - .:/app/
     depends_on:
@@ -25,7 +25,7 @@ services:
         condition: service_healthy
 
   database:
-    image: postgres:16-alpine
+    image: postgres:18-alpine
     environment:
       POSTGRES_DB: app
       POSTGRES_USER: app
@@ -36,8 +36,8 @@ services:
       timeout: 5s
       retries: 10
     volumes:
-      - database_data:/var/lib/postgresql/data
+      - database_18_data:/var/lib/postgresql
       - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
 
 volumes:
-  database_data:
+  database_18_data:

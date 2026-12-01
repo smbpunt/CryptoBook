@@ -28,7 +28,7 @@ class StrategyFarmingController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}/infos', name: 'app_strategy_farming_ajax_infos', methods: ['POST'])]
+    #[Route('/{id}/infos', name: 'app_strategy_farming_ajax_infos', methods: ['GET'])]
     #[IsGranted(OwnerVoter::OWNER, 'strategyFarming')]
     public function ajax(StrategyFarming $strategyFarming): Response
     {

@@ -57,7 +57,7 @@ final class PositionControllerTest extends WebTestCase
         $this->data->position->addStrategy(new StrategyPosition()->setPercent(50)->setPriceSold(100000));
         $this->persist($this->data->position);
 
-        $this->client->request('POST', "/position/{$this->data->position->getId()}/infos");
+        $this->client->request('GET', "/position/{$this->data->position->getId()}/infos");
 
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('body', "Récupéré : 25\u{202F}000\u{00A0}$");
@@ -69,7 +69,7 @@ final class PositionControllerTest extends WebTestCase
         $this->data->position->addVente(new Vente()->setSoldAt(new \DateTimeImmutable('2024-03-01'))->setPercent(20)->setPriceSold(60000));
         $this->persist($this->data->position);
 
-        $crawler = $this->client->request('POST', "/position/{$this->data->position->getId()}/infos");
+        $crawler = $this->client->request('GET', "/position/{$this->data->position->getId()}/infos");
 
         self::assertResponseIsSuccessful();
         self::assertSame(['1', '1 mars 2024', "20,0\u{00A0}%", "60\u{202F}000\u{00A0}$"], $crawler->filter('tbody tr')->first()->filter('td')->each(static fn (Crawler $cell): string => trim($cell->text())));
@@ -85,7 +85,7 @@ final class PositionControllerTest extends WebTestCase
         yield 'negative cost' => [['entryCost' => '-1'], [], [], 'supérieure ou égale à zéro'];
         yield 'negative sale price' => [[], [['soldAt' => '2024-02-01', 'percent' => '50', 'priceSold' => '-1']], [], 'supérieure ou égale à zéro'];
         yield 'sale of 0 %' => [[], [['soldAt' => '2024-02-01', 'percent' => '0', 'priceSold' => '3000']], [], 'strictement positive'];
-        yield 'sale in the future' => [[], [['soldAt' => '2026-03-12', 'percent' => '50', 'priceSold' => '3000']], [], 'La date ne peut pas être dans le futur.'];
+        yield 'sale in the future' => [[], [['soldAt' => '2026-03-11', 'percent' => '50', 'priceSold' => '3000']], [], 'La date ne peut pas être dans le futur.'];
         yield 'sale before the purchase' => [['openedAt' => '2024-03-01'], [['soldAt' => '2024-02-01', 'percent' => '50', 'priceSold' => '3000']], [], 'La vente ne peut pas précéder l\'achat.'];
         yield 'exit plan at a zero price' => [[], [], [['percent' => '50', 'priceSold' => '0']], 'strictement positive'];
         yield 'exit plan step of 0 %' => [[], [], [['percent' => '0', 'priceSold' => '3000']], 'strictement positive'];
@@ -144,7 +144,7 @@ final class PositionControllerTest extends WebTestCase
             ->addStrategy(new StrategyPosition()->setPercent(50)->setPriceSold(4000));
         $this->persist($free);
 
-        $this->client->request('POST', "/position/{$free->getId()}/infos");
+        $this->client->request('GET', "/position/{$free->getId()}/infos");
 
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('body', "Résultat : +2\u{202F}000\u{00A0}$ (+∞)");

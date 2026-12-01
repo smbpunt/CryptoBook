@@ -77,7 +77,7 @@ final class DepositControllerTest extends WebTestCase
     {
         yield 'zero amount' => [['deposit[amount]' => '0'], 'strictement positive'];
         yield 'negative amount' => [['deposit[amount]' => '-50'], 'strictement positive'];
-        yield 'in the future' => [['deposit[depositedAt]' => '2026-03-12'], 'La date ne peut pas être dans le futur.'];
+        yield 'in the future' => [['deposit[depositedAt]' => '2026-03-11'], 'La date ne peut pas être dans le futur.'];
     }
 
     /**
@@ -93,9 +93,11 @@ final class DepositControllerTest extends WebTestCase
         self::assertSame(1, $this->countDeposits());
     }
 
-    public function testDepositDatedTomorrowIsAccepted(): void
+    public function testTodayInParisIsAcceptedBeforeTheUtcDayChanges(): void
     {
-        // PHP runs in UTC: tomorrow is accepted so that the French "today" is never refused.
+        // 23:30 UTC on March 10 is 00:30 on March 11 in Paris.
+        self::mockTime('2026-03-10 23:30 UTC');
+
         $this->submitNewForm(['deposit[depositedAt]' => '2026-03-11']);
 
         self::assertResponseRedirects('/deposit/');

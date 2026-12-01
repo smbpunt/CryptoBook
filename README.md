@@ -4,7 +4,7 @@ Crypto portfolio tracker: positions, deposits, loans, NFTs, strategies (DCA, far
 
 ## Stack
 
-- **Symfony** 8.1, **PHP** 8.5, **PostgreSQL** 16
+- **Symfony** 8.1, **PHP** 8.5, **PostgreSQL** 18
 - **Front**: Twig, AssetMapper, Stimulus, Turbo, Tailwind CSS 4, shadcn kit (UX Toolkit)
 - **Back-office**: EasyAdmin 5
 - **Data**: CoinGecko (crypto prices), Fixer (fiat rates), refreshed by Symfony Scheduler
@@ -24,6 +24,8 @@ make url
 ```
 
 Fixtures users log in with the password `password` (`make users:show` to list them).
+
+Coming from PostgreSQL 16 (old `database_data` volume): `docker compose down`, `docker volume rm <project>_database_data`, `make up`, `make migrate`, then `make fixtures` or `make import:dump-db`.
 
 ## Commands
 

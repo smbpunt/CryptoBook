@@ -51,7 +51,7 @@ class NftController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}/infos', name: 'app_nft_ajax_infos', methods: ['POST'])]
+    #[Route('/{id}/infos', name: 'app_nft_ajax_infos', methods: ['GET'])]
     #[IsGranted(OwnerVoter::OWNER, 'nft')]
     public function ajax(Nft $nft): Response
     {

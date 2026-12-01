@@ -37,6 +37,22 @@ final class RegistrationControllerTest extends WebTestCase
         self::assertSame('new@example.com', self::getContainer()->get('security.untracked_token_storage')->getToken()?->getUserIdentifier());
     }
 
+    public function testEmailIsStoredLowercase(): void
+    {
+        $this->register('New@Example.com', self::STRONG_PASSWORD);
+
+        self::assertResponseRedirects('/dashboard');
+        self::assertSame(1, $this->em()->getRepository(User::class)->count(['email' => 'new@example.com']));
+    }
+
+    public function testExistingEmailWithAnotherCaseIsRejected(): void
+    {
+        $this->register('USER@example.com', self::STRONG_PASSWORD);
+
+        self::assertResponseStatusCodeSame(422);
+        self::assertSelectorTextContains('[data-slot="form-message"]', 'Un compte existe déjà avec cet email.');
+    }
+
     /**
      * @return iterable<string, array{string, string, string}>
      */

@@ -84,15 +84,15 @@ final class SmokeTest extends WebTestCase
             "/strategy/farming/{$d->farming->getId()}/infos",
             "/strategy/lp/{$d->lp->getId()}/infos",
         ] as $url) {
-            $this->client->request('POST', $url);
-            self::assertResponseIsSuccessful("POST $url");
+            $this->client->request('GET', $url);
+            self::assertResponseIsSuccessful("GET $url");
         }
     }
 
     public function testAjaxInfosOfAnotherUserIsForbidden(): void
     {
         $this->client->loginUser($this->data->admin);
-        $this->client->request('POST', "/position/{$this->data->position->getId()}/infos");
+        $this->client->request('GET', "/position/{$this->data->position->getId()}/infos");
 
         self::assertResponseStatusCodeSame(403);
     }
@@ -155,7 +155,9 @@ final class SmokeTest extends WebTestCase
         ];
 
         foreach ($entities as $entity => $id) {
-            foreach (["/admin/$entity", "/admin/$entity/new", "/admin/$entity/$id", "/admin/$entity/$id/edit"] as $url) {
+            // Users are created by registration only: no "new" page (UserCrudControllerTest).
+            $new = 'user' === $entity ? [] : ["/admin/$entity/new"];
+            foreach (["/admin/$entity", ...$new, "/admin/$entity/$id", "/admin/$entity/$id/edit"] as $url) {
                 $this->client->request('GET', $url);
                 self::assertResponseIsSuccessful($url);
             }
